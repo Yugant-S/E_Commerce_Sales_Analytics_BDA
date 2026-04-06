@@ -111,9 +111,6 @@ sel_city = st.sidebar.selectbox("🏙️ Filter by City", all_cities)
 # Product search
 search_product = st.sidebar.text_input("🔍 Search Product", placeholder="e.g. iPhone")
 
-# Customer search
-search_customer = st.sidebar.text_input("👤 Search Customer ID", placeholder="e.g. CUST_001")
-
 st.sidebar.markdown("---")
 st.sidebar.caption("Data pipeline: PySpark → Pandas → Streamlit")
 
@@ -408,8 +405,16 @@ with col_f:
 # ═══════════════════════════════════════════════════════════════════════════════
 # Row 6
 # ═══════════════════════════════════════════════════════════════════════════════
+col_title, col_search = st.columns([3, 2])
 
-st.markdown('<div class="section-header">👤 Customer Details</div>', unsafe_allow_html=True)
+with col_title:
+    st.markdown('<div class="section-header">👤 Customer Details</div>', unsafe_allow_html=True)
+
+with col_search:
+    search_customer = st.text_input(
+        "🔍 Search",
+        placeholder="Enter Customer ID..."
+    )
 
 if search_customer.strip():
     customer_df = df_clean[
