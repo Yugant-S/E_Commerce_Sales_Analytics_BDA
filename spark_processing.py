@@ -28,7 +28,7 @@ spark = (
 
 # Set log level to only show actual problems, not shutdown warnings
 spark.sparkContext.setLogLevel("OFF")
-print("✅  Spark session started.")
+print("Spark session started.")
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # 1. Load CSV
@@ -43,7 +43,7 @@ df_raw = (
     .option("inferSchema", "true")
     .csv(RAW_PATH)
 )
-print(f"✅  Loaded raw data  →  {df_raw.count()} rows, {len(df_raw.columns)} columns")
+print(f"Loaded raw data  →  {df_raw.count()} rows, {len(df_raw.columns)} columns")
 df_raw.printSchema()
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -62,11 +62,11 @@ df = (
 before = df.count()
 df = df.dropna(subset=["Price", "Quantity", "Date"])
 after  = df.count()
-print(f"✅  Null rows removed  →  {before - after} rows dropped  ({after} remaining)")
+print(f"Null rows removed  →  {before - after} rows dropped  ({after} remaining)")
 
 # 2c. Sanity filter: remove rows with non-positive Price or Quantity
 df = df.filter((F.col("Price") > 0) & (F.col("Quantity") > 0))
-print(f"✅  Cleaned data  →  {df.count()} rows after sanity filter")
+print(f"Cleaned data  →  {df.count()} rows after sanity filter")
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # 3. Feature Engineering
@@ -80,7 +80,7 @@ df = (
     .withColumn("Month",      F.month("Date"))
     .withColumn("YearMonth",  F.date_format("Date", "yyyy-MM"))  # e.g. "2023-03"
 )
-print("✅  Feature engineering done  (Revenue, Year, Month, YearMonth)")
+print("Feature engineering done  (Revenue, Year, Month, YearMonth)")
 
 # Cache the enriched dataframe – will be re-used many times below
 df.cache()
@@ -97,7 +97,7 @@ def save_csv(spark_df, name: str):
     """
     out_path = os.path.join(PROCESSED_DIR, f"{name}.csv")
     spark_df.toPandas().to_csv(out_path, index=False)
-    print(f"   💾  Saved  →  {out_path}")
+    print(f"Saved  →  {out_path}")
 
 
 # ── 4.1  Total Revenue ────────────────────────────────────────────────────────
@@ -204,6 +204,6 @@ save_csv(
 # ═══════════════════════════════════════════════════════════════════════════════
 # 6. Done
 # ═══════════════════════════════════════════════════════════════════════════════
-print("\n🎉  All processed files written to  →  processed/")
+print("\nAll processed files written to  →  processed/")
 spark.stop()
-print("✅  Spark session stopped.")
+print("Spark session stopped.")
