@@ -1,0 +1,15 @@
+# ─── Core ───────────────────────────────────────────────────────────────────
+pyspark==3.5.1          # Apache Spark Python API
+streamlit==1.35.0       # Interactive dashboard framework
+
+# ─── Data manipulation ───────────────────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+
+# ─── Visualisation ───────────────────────────────────────────────────────────
+plotly==5.22.0
+
+# ─── Java requirement note ───────────────────────────────────────────────────
+# PySpark requires Java 8 or 11 to be installed on your machine.
+# Download from: https://www.java.com/en/download/
+# Verify with: java -version
